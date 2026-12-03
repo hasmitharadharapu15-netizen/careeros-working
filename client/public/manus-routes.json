@@ -1,0 +1,24 @@
+{
+  "routes": [
+    { "path": "/", "title": "Overview" },
+    {
+      "path": "/welcome",
+      "title": "CareerOS — Your Personal AI Career Companion"
+    },
+    { "path": "/login", "title": "Sign in" },
+    { "path": "/register", "title": "Create account" },
+    { "path": "/onboarding", "title": "Your career journey" },
+    { "path": "/discover", "title": "Discover yourself" },
+    { "path": "/roadmap", "title": "My roadmap" },
+    { "path": "/learn", "title": "Learn & upskill" },
+    { "path": "/learn/:id", "title": "Foundation lesson" },
+    { "path": "/build", "title": "Build & showcase" },
+    { "path": "/opportunities", "title": "Official opportunities" },
+    { "path": "/identity", "title": "Professional identity" },
+    { "path": "/prepare", "title": "Internships & jobs" },
+    { "path": "/mentor", "title": "AI career agent" },
+    { "path": "/analytics", "title": "Career analytics" },
+    { "path": "/settings", "title": "Settings & profile" },
+    { "path": "/profile", "title": "Connected profile" }
+  ]
+}

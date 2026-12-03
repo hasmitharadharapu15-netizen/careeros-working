@@ -1,0 +1,1 @@
+ALTER TABLE `careerProfiles` MODIFY COLUMN `state` mediumtext NOT NULL;

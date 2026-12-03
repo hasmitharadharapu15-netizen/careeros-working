@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
-import { InsertUser, users } from "../drizzle/schema";
+import { careerProfiles, InsertUser, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 // The managed database closes a connection after about 340 seconds without
@@ -133,4 +133,26 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+/** Returns only the signed-in owner's stored CareerOS document. */
+export async function getCareerProfileState(userId: number): Promise<string | undefined> {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+
+  const result = await db
+    .select({ state: careerProfiles.state })
+    .from(careerProfiles)
+    .where(eq(careerProfiles.userId, userId))
+    .limit(1);
+
+  return result[0]?.state;
+}
+
+/** Atomically creates or replaces only the signed-in owner's CareerOS document. */
+export async function saveCareerProfileState(userId: number, state: string): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+
+  await db.insert(careerProfiles).values({ userId, state }).onDuplicateKeyUpdate({
+    set: { state, updatedAt: new Date() },
+  });
+}
